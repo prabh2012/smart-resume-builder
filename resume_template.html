@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ name }}'s Resume</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f4f4;
+            color: #333;
+        }
+
+        .resume-container {
+            max-width: 800px;
+            background: #fff;
+            margin: 40px auto;
+            padding: 40px 60px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 5px;
+            color: #1a1a1a;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 16px;
+            color: #666;
+            margin-top: 0;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: #ddd;
+            margin: 30px 0;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            border-left: 4px solid #3498db;
+            padding-left: 10px;
+        }
+
+        .section p, .section li {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .skills, .projects, .certifications {
+            columns: 2;
+        }
+
+        .btn-group {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #007bff;
+            color: #fff;
+            padding: 12px 20px;
+            margin: 10px;
+            text-decoration: none;
+            font-size: 16px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Hide buttons on print/PDF */
+        @media print {
+            .btn-group {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<form method="POST" action="/generate">
+    <div class="resume-container">
+        <h1>{{ name }}</h1>
+        <h2>{{ email }}</h2>
+        <hr>
+
+        <div class="section">
+            <h3>Education</h3>
+            <p>{{ education }}</p>
+        </div>
+
+        <div class="section">
+            <h3>Field of Interest</h3>
+            <p>{{ field }}</p>
+        </div>
+
+        <div class="section">
+            <h3>Predicted Job Category</h3>
+            <p>{{ predicted }}</p>
+        </div>
+
+        <div class="section">
+            <h3>Recommended Skills</h3>
+            <ul class="skills">
+                {% for skill in skills %}
+                    <li>{{ skill }}</li>
+                    <input type="hidden" name="skills" value="{{ skill }}">
+                {% endfor %}
+            </ul>
+        </div>
+
+        {% if projects %}
+        <div class="section">
+            <h3>Projects</h3>
+            <ul class="projects">
+                {% for project in projects %}
+                    <li>{{ project }}</li>
+                    <input type="hidden" name="projects" value="{{ project }}">
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        {% if certifications %}
+        <div class="section">
+            <h3>Certifications</h3>
+            <ul class="certifications">
+                {% for cert in certifications %}
+                    <li>{{ cert }}</li>
+                    <input type="hidden" name="certifications" value="{{ cert }}">
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <div class="section">
+            <h3>Summary</h3>
+            <p>{{ summary }}</p>
+        </div>
+
+        <div class="section">
+            <h3>Resume Description</h3>
+            <p>{{ resume }}</p>
+        </div>
+    </div>
+
+    {% if preview %}
+    <div class="btn-group">
+    <form method="post" action="/generate">
+        <input type="hidden" name="name" value="{{ name }}">
+        <input type="hidden" name="email" value="{{ email }}">
+        <input type="hidden" name="education" value="{{ education }}">
+        <input type="hidden" name="field" value="{{ field }}">
+        <input type="hidden" name="resume" value="{{ resume }}">
+        <input type="hidden" name="summary" value="{{ summary }}">
+        <input type="hidden" name="projects" value="{{ projects|join('\n') }}">
+        <input type="hidden" name="certifications" value="{{ certifications|join('\n') }}">
+        <button type="submit" name="action" value="download" class="btn">Download PDF</button>
+    </form>
+{% endif %}
+
+</form>
+
+</body>
+</html>
